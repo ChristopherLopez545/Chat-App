@@ -2,6 +2,23 @@
 import { use, useRef, useState } from "react"
 import useDebouncedCallback from "use-debounced";
 import useMessages from "./messageState";
+import { PassThrough } from "stream";
+
+async function testRegister(){
+    const res = await fetch('/api/auth/register',{
+        method: 'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            email:"chrislopez124@gmail.com",
+            password:'password123',
+            name:'Chris',
+            userName:"gatocute",
+        })
+    })
+    const data = await res.json();
+    console.log("Register Result ", res.status,data);
+}
+
 export default function MessageBox(){
     const inputElement = useRef<HTMLInputElement>(null);
 // calling the add message function 
@@ -20,7 +37,7 @@ const {add_msg,messages} = useMessages();
                     console.log(input)
                     const obj = {name:"larry",message:input,time:'12:45',order:5
                     }
-
+                    testRegister();
                     add_msg(obj)
                     setInput('')
                     console.log(messages)
